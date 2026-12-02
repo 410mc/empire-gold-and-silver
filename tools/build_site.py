@@ -54,6 +54,7 @@ def business_node():
          "image": SITE + "/assets/images/og-image.jpg", "logo": SITE + "/assets/images/logo.png",
          "address": {"@type": "PostalAddress", "streetAddress": STREET, "addressLocality": CITY, "addressRegion": STATE, "postalCode": ZIP, "addressCountry": "US"},
          "areaServed": [{"@type": "City", "name": c} for c in ["Chattanooga, TN", "Fort Oglethorpe, GA", "Ringgold, GA", "Rossville, GA", "Dalton, GA", "East Ridge, TN", "Cleveland, TN"]],
+         "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "10:00", "closes": "17:00"}],
          "sameAs": [X_URL, FB_URL, IG_URL],
          "knowsAbout": ["Gold buying", "Silver buying", "Platinum buying", "Diamond buying", "Rare coins", "Numismatics", "NGC and PCGS graded coins", "Confederate currency", "Scrap gold", "Bullion"],
          "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": s}} for s in ["Buy gold", "Buy silver", "Buy platinum", "Buy diamonds", "Sell rare coins", "Sell bullion"]],
@@ -199,7 +200,7 @@ FAQ_COINS = [
 ]
 FAQ_LOCAL = [
  ("Where is Empire Gold and Silver located?", f"{STREET}, {CITY}, {STATE} {ZIP}, just south of Chattanooga, Tennessee across the Georgia line."),
- ("What are Empire Gold and Silver's hours?", f"Call <a href=\"tel:{TEL}\">{PHONE}</a> to confirm current hours before you visit."),
+ ("What are Empire Gold and Silver's hours?", f"We are open Monday through Friday, 10 am to 5 pm. Call <a href=\"tel:{TEL}\">{PHONE}</a> to confirm before you visit."),
  ("What areas do you serve?", "Chattanooga and the surrounding Tennessee and Georgia communities, plus customers across the Southeast. See our <a href=\"/service-area/\">service area</a> page."),
 ]
 FAQ_ALL = [("Selling gold, silver and more", FAQ_SELL), ("Metals and pricing", FAQ_METALS), ("Rare coins and currency", FAQ_COINS), ("Visiting Empire", FAQ_LOCAL)]
@@ -253,7 +254,7 @@ def page_home():
 <p>Wes Mull has been in the coin business since 2002 and has dealt in coins, diamonds, bullion and scrap gold. His brother Derrick Mull, our bookkeeper, has been in the business since 2008. Both were born and raised in North Georgia.</p>
 <ul class="badges"><li>RAPNet member</li><li>NGC</li><li>PCGS</li></ul><div class="btn-row"><a class="btn dark" href="/about/">About Empire</a></div></div>
 <div class="card"><h3>Visit Empire Gold and Silver</h3><address><p><strong>{STREET}<br>{CITY}, {STATE} {ZIP}</strong></p><p><a href="tel:{TEL}">{PHONE}</a><br><a href="mailto:{EMAIL}">{EMAIL}</a></p></address>
-<p>Call for current hours.</p><div class="btn-row"><a class="btn" href="{MAPS}" rel="noopener">Get directions</a></div></div></div></div></section>
+<p><strong>Hours:</strong> Monday&ndash;Friday, 10 am&ndash;5 pm.</p><div class="btn-row"><a class="btn" href="{MAPS}" rel="noopener">Get directions</a></div></div></div></div></section>
 <section class="section cream"><div class="wrap"><div class="section-head"><h2>Frequently asked questions</h2></div>{faq_html(FAQ_HOME)}<p><a href="/faq/">See all questions &rarr;</a></p></div></section>
 {cta_band()}'''
     return layout("/", "Gold, Silver, Platinum & Diamond Buyers | Empire Gold and Silver",
@@ -311,7 +312,7 @@ def page_contact():
 <div><button class="btn" type="submit">Send message</button></div></form></div>
 <div><h2>Our location</h2><address><p><strong>{NAME}</strong><br>{STREET}<br>{CITY}, {STATE} {ZIP}</p>
 <p><a href="tel:{TEL}"><strong>{PHONE}</strong></a><br><a href="mailto:{EMAIL}">{EMAIL}</a></p></address>
-<p>Call for current hours. Not sure what you have? Bring it in or describe it in a message and we will point you in the right direction.</p>
+<p><strong>Hours:</strong> Monday&ndash;Friday, 10 am&ndash;5 pm. Not sure what you have? Bring it in or describe it in a message and we will point you in the right direction.</p>
 <div class="btn-row"><a class="btn" href="tel:{TEL}">Call today</a><a class="btn dark" href="{MAPS}" rel="noopener">Open in Google Maps</a></div>
 <p><a href="{X_URL}" rel="noopener">X</a> &middot; <a href="{FB_URL}" rel="noopener">Facebook</a> &middot; <a href="{IG_URL}" rel="noopener">Instagram</a></p></div></div></section>'''
     return layout("/contact/", "Contact Empire Gold and Silver | Fort Oglethorpe, GA",
@@ -470,7 +471,7 @@ def page_area():
 <section class="section"><div class="wrap"><div class="answer"><p><strong>Empire Gold and Silver at {STREET}, {CITY}, GA serves Chattanooga, North Georgia and the Southeast.</strong> We are just south of Chattanooga, Tennessee, across the Georgia state line.</p></div>
 <div class="grid g4">{cards}</div>
 <div class="split" style="margin-top:2em"><div class="prose"><h2>Why customers drive to Fort Oglethorpe</h2><p>The largest buyer and seller of gold, silver, platinum and diamonds in the Chattanooga area and the Southeast has over 20 years in precious metals and collectibles. We encourage you to compare prices, and we are glad to talk through what you have.</p>{rel("gold","silver","coins","contact")}</div>
-<div class="card"><h3>Find us</h3><address><p><strong>{NAME}</strong><br>{STREET}<br>{CITY}, {STATE} {ZIP}</p><p><a href="tel:{TEL}">{PHONE}</a></p></address><p>Call for current hours.</p><p><a class="btn" href="{MAPS}" rel="noopener">Get directions</a></p></div></div></div></section>
+<div class="card"><h3>Find us</h3><address><p><strong>{NAME}</strong><br>{STREET}<br>{CITY}, {STATE} {ZIP}</p><p><a href="tel:{TEL}">{PHONE}</a></p></address><p><strong>Hours:</strong> Monday&ndash;Friday, 10 am&ndash;5 pm.</p><p><a class="btn" href="{MAPS}" rel="noopener">Get directions</a></p></div></div></div></section>
 <section class="section cream"><div class="wrap"><div class="section-head"><h2>Visiting questions</h2></div>{faq_html([("", FAQ_LOCAL + [FAQ_SELL[0]])])}</div></section>
 {cta_band()}'''.replace(' style="margin-top:2em"', "")
     return layout("/service-area/", "Gold & Coin Buyers Serving Chattanooga & North Georgia", f"Empire Gold and Silver in {CITY}, GA buys gold, silver, platinum, diamonds and coins for customers in Chattanooga, Ringgold, Rossville, Dalton and beyond.",
@@ -625,6 +626,29 @@ PAGES = [("/", page_home, "1.0"), ("/sell-gold/", page_sell_gold, "0.9"), ("/sel
          ("/guides/gold-karat-purity-chart/", g_karat, "0.7"), ("/guides/silver-coin-melt-values/", g_silver, "0.7"),
          ("/guides/how-to-tell-if-gold-is-real/", g_real, "0.7"), ("/guides/how-diamonds-are-valued/", g_diamonds, "0.6"), ("/privacy/", page_privacy, "0.2")]
 
+def make_images():
+    from PIL import Image, ImageDraw, ImageFont
+    d = os.path.join(PUB, "assets", "images"); os.makedirs(d, exist_ok=True)
+    def font(sz, bold=True):
+        for f in ["/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf", "/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf"]:
+            if os.path.exists(f): return ImageFont.truetype(f, sz)
+        return ImageFont.load_default()
+    def coin(dr, cx, cy, r):
+        for i in range(r, 0, -2):
+            t = i / r
+            dr.ellipse([cx-i, cy-i, cx+i, cy+i], fill=(int(120+110*(1-t)), int(88+90*(1-t)), int(30+50*(1-t))))
+        dr.ellipse([cx-r*0.82, cy-r*0.82, cx+r*0.82, cy+r*0.82], outline=(110, 78, 20), width=max(2, r//30))
+        f = font(int(r*1.1)); dr.text((cx, cy), "E", font=f, fill=(90, 62, 14), anchor="mm")
+    im = Image.new("RGB", (1200, 630), (14, 12, 9)); dr = ImageDraw.Draw(im)
+    dr.rectangle([0, 0, 1200, 14], fill=(201, 162, 74))
+    coin(dr, 940, 315, 200)
+    dr.text((70, 200), "EMPIRE GOLD & SILVER", font=font(58), fill=(232, 200, 120))
+    dr.text((70, 290), "We buy gold, silver, platinum,", font=font(38), fill=(245, 240, 228))
+    dr.text((70, 340), "diamonds, rare coins & currency", font=font(38), fill=(245, 240, 228))
+    dr.text((70, 450), "Fort Oglethorpe, GA  |  (706) 866-4000", font=font(32), fill=(201, 162, 74))
+    im.save(os.path.join(d, "og-image.jpg"), quality=88)
+    lg = Image.new("RGBA", (512, 512), (0, 0, 0, 0)); coin(ImageDraw.Draw(lg), 256, 256, 250); lg.save(os.path.join(d, "logo.png"))
+
 def main():
     for path, fn, _ in PAGES:
         write(path.strip("/") + "/index.html" if path != "/" else "index.html", fn())
@@ -661,6 +685,7 @@ def main():
     csp = "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; img-src 'self' data:; style-src 'self'; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'"
     write("_headers", f"/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n  Content-Security-Policy: {csp}\n\n/assets/*\n  Cache-Control: public, max-age=604800\n")
     write("_redirects", "/gold-info /gold-info/ 301\n/about /about/ 301\n/contact /contact/ 301\n")
+    make_images()
     print("built", len(PAGES) + 1, "pages")
 
 if __name__ == "__main__":
