@@ -155,3 +155,9 @@ address{font-style:normal}
 .site-footer ul{list-style:none;padding:0;margin:0}.site-footer li{margin-bottom:8px}
 .legal{border-top:1px solid #2a2212;margin-top:40px;padding:20px 0;font-size:.86rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* spacing between stacked boxes */
+aside>*+*,.prose>.card,.prose>.callout,.prose>.answer,.prose>.table-wrap,.prose>.calc,.prose>.steps,.prose>.related,.prose>pre{margin-top:28px}
+.prose>.answer:first-child{margin-top:0}
+.prose>.card+*,.prose>.callout+*,.prose>.answer+*,.prose>.table-wrap+*,.prose>.calc+*{margin-top:28px}
+.card+.card,.callout+.card,.card+.callout,.answer+.card,.callout+.callout{margin-top:28px}
+.grid>.card+.card{margin-top:0}
