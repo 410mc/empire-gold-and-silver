@@ -130,6 +130,7 @@ def layout(path, title, desc, body, kind="WebPage", crumbs=None, faqs=None, extr
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{attr(title)}"><meta name="twitter:description" content="{attr(desc)}">
 <meta name="twitter:image" content="{SITE}/assets/images/og-image.jpg">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/css/styles.css">
+<script src="/assets/js/gtm.js" async></script>
 <script type="application/ld+json">{ld}</script>{extra_head}</head>
 <body>
 {header(path)}
@@ -606,11 +607,21 @@ def page_privacy():
 <p><strong>Last updated {TODAY}.</strong></p>
 <h2>What we collect</h2><p>If you use the contact form, we receive the name, e-mail address, phone number and message you submit, and whether you agreed to be texted. We use this only to respond to you.</p>
 <h2>Spam protection</h2><p>The contact form uses Cloudflare Turnstile to block automated spam. Turnstile may process technical information about your browser. See Cloudflare&rsquo;s privacy policy for details.</p>
-<h2>Hosting and analytics</h2><p>This site is served by Cloudflare. Cloudflare and our hosting may log standard technical data such as IP address and pages requested.</p>
+<h2>Hosting and analytics</h2><p>This site is served by Cloudflare. Cloudflare and our hosting may log standard technical data such as IP address and pages requested. We use Google Analytics and Google Tag Manager to understand how visitors use the site, including which pages are viewed, when the phone number is tapped and when the contact form is sent. These tools use cookies and similar technologies and do not tell us who you are.</p>
 <h2>What we do not do</h2><p>We do not sell your personal information.</p>
 <h2>Contact</h2><p>Questions? Call <a href="tel:{TEL}">{PHONE}</a> or write to <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
 </div></div></section>'''
     return layout("/privacy/", "Privacy Policy | Empire Gold and Silver", "How empiregoldandsilver.com handles contact form information and technical data.", body, crumbs=crumbs)
+
+def page_thanks():
+    crumbs = [("Home", "/"), ("Thank you", "/thanks/")]
+    body = page_hero("Thank you", "Your message was sent. We will be in touch soon.", crumbs) + f'''
+<section class="section"><div class="wrap"><div class="prose">
+<p>Thanks for contacting {NAME}. We read every message and reply during business hours, Monday&ndash;Friday, 10 am&ndash;5 pm.</p>
+<p>Need an answer sooner? Call <a href="tel:{TEL}"><strong>{PHONE}</strong></a>.</p>
+<div class="btn-row"><a class="btn" href="/">Back to home</a><a class="btn dark" href="/sell-gold/">Sell gold</a></div>
+</div></div></section>'''
+    return layout("/thanks/", "Thank You | " + NAME, "Thank you for contacting " + NAME + ".", body, noindex=True, crumbs=crumbs)
 
 def page_404():
     body = f'''{page_hero("Page not found", "That page does not exist, but your gold and silver questions are welcome.", [("Home", "/"), ("Not found", "/404.html")])}
@@ -653,6 +664,8 @@ def main():
     for path, fn, _ in PAGES:
         write(path.strip("/") + "/index.html" if path != "/" else "index.html", fn())
     write("404.html", page_404())
+    write("thanks/index.html", page_thanks())
+    write("assets/js/gtm.js", "window.dataLayer=window.dataLayer||[];window.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});(function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=GTM-NSN46FGM';document.head.appendChild(s);})();\n")
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{SITE}{p}</loc><lastmod>{TODAY}</lastmod><changefreq>monthly</changefreq><priority>{pr}</priority></url>\n" for p, _, pr in PAGES) + "</urlset>\n")
     write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
     lines = "\n".join(f"- [{t}]({SITE}{p}): {d}" for p, t, d in GUIDES)
@@ -682,9 +695,9 @@ def main():
 {lines}
 """)
     write("favicon.svg", coin_svg("f").replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ').replace(' aria-hidden="true"', ""))
-    csp = "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; img-src 'self' data:; style-src 'self'; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'"
+    csp = "default-src 'self'; script-src 'self' https://challenges.cloudflare.com https://www.googletagmanager.com; frame-src https://challenges.cloudflare.com; img-src 'self' data: https://www.google-analytics.com https://*.google-analytics.com https://*.googletagmanager.com; style-src 'self'; font-src 'self'; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; form-action 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'"
     write("_headers", f"/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n  Content-Security-Policy: {csp}\n\n/assets/*\n  Cache-Control: public, max-age=604800\n")
-    write("_redirects", "/gold-info /gold-info/ 301\n/about /about/ 301\n/contact /contact/ 301\n")
+    write("_redirects", "/gold-info /gold-info/ 301\n/about /about/ 301\n/contact /contact/ 301\n/thanks /thanks/ 301\n")
     make_images()
     print("built", len(PAGES) + 1, "pages")
 

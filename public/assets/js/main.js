@@ -39,6 +39,7 @@
           form.reset();
           if (window.turnstile) { try { window.turnstile.reset(); } catch (err) {} }
           show('ok', OK);
+          window.location.href = '/thanks/';
         } else {
           show('err', (res.body && res.body.error) || 'Something went wrong. Please call (706) 866-4000.');
         }

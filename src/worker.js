@@ -86,7 +86,7 @@ async function handleContact(request, env) {
 }
 
 function redirectSent(request) {
-  return Response.redirect(new URL('/contact/?sent=1', request.url).toString(), 303);
+  return Response.redirect(new URL('/thanks/', request.url).toString(), 303);
 }
 
 function json(body, status = 200, extra = {}) {
