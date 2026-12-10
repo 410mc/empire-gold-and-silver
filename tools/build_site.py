@@ -6,6 +6,7 @@ import os, json, html, importlib.util
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PUB = os.path.join(ROOT, "public")
 SITE = "https://www.empiregoldandsilver.com"
+INDEXNOW_KEY = "7c1e5a9b2d4f48e6a0b3c8d1f2e94a57"
 NAME = "Empire Gold and Silver"
 PHONE = "(706) 866-4000"
 TEL = "+17068664000"
@@ -55,7 +56,7 @@ def business_node():
          "address": {"@type": "PostalAddress", "streetAddress": STREET, "addressLocality": CITY, "addressRegion": STATE, "postalCode": ZIP, "addressCountry": "US"},
          "areaServed": [{"@type": "City", "name": c} for c in ["Chattanooga, TN", "Fort Oglethorpe, GA", "Ringgold, GA", "Rossville, GA", "Dalton, GA", "East Ridge, TN", "Cleveland, TN"]],
          "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "10:00", "closes": "17:00"}],
-         "sameAs": [X_URL, FB_URL, IG_URL],
+         "sameAs": [X_URL, FB_URL, IG_URL], "hasMap": MAPS,
          "knowsAbout": ["Gold buying", "Silver buying", "Platinum buying", "Diamond buying", "Rare coins", "Numismatics", "NGC and PCGS graded coins", "Confederate currency", "Scrap gold", "Bullion"],
          "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": s}} for s in ["Buy gold", "Buy silver", "Buy platinum", "Buy diamonds", "Sell rare coins", "Sell bullion"]],
          "employee": [{"@id": SITE + "/about/#wes"}, {"@id": SITE + "/about/#derrick"}]}
@@ -324,7 +325,7 @@ def page_contact():
 <div class="btn-row"><a class="btn" href="tel:{TEL}">Call today</a><a class="btn dark" href="{MAPS}" rel="noopener">Open in Google Maps</a></div>
 <p><a href="{X_URL}" rel="noopener">X</a> &middot; <a href="{FB_URL}" rel="noopener">Facebook</a> &middot; <a href="{IG_URL}" rel="noopener">Instagram</a></p></div></div></section>'''
     return layout("/contact/", "Contact Empire Gold and Silver | Fort Oglethorpe, GA",
-        f"Contact Empire Gold and Silver at {STREET}, Fort Oglethorpe, GA, or call {PHONE}. Get a quote on gold, silver, platinum, diamonds, coins and currency.",
+        f"Contact Empire Gold and Silver at {STREET}, Fort Oglethorpe, GA, or call {PHONE}. Get a quote on gold, silver, coins and diamonds.",
         body, kind="ContactPage", crumbs=crumbs, extra_head=head)
 
 def svc_page(path, crumb, h1, title, desc, lede, answer, main_html, faq, rel_keys, svc_name):
@@ -619,7 +620,7 @@ def page_privacy():
 <h2>What we do not do</h2><p>We do not sell your personal information.</p>
 <h2>Contact</h2><p>Questions? Call <a href="tel:{TEL}">{PHONE}</a> or write to <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
 </div></div></section>'''
-    return layout("/privacy/", "Privacy Policy | Empire Gold and Silver", "How empiregoldandsilver.com handles contact form information and technical data.", body, crumbs=crumbs)
+    return layout("/privacy/", "Privacy Policy | Empire Gold and Silver", "How empiregoldandsilver.com handles contact form information, analytics and technical data, and how to reach us with privacy questions.", body, crumbs=crumbs)
 
 def page_thanks():
     crumbs = [("Home", "/"), ("Thank you", "/thanks/")]
@@ -714,6 +715,7 @@ def main():
         lines.append(f"{a} {b} 301")
         if not a.endswith((".html", ".xml")): lines.append(f"{a}/ {b} 301")
     write("_redirects", "\n".join(lines) + "\n")
+    write(INDEXNOW_KEY + ".txt", INDEXNOW_KEY)
     make_images()
     print("built", len(PAGES) + 1, "pages")
 
