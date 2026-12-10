@@ -705,7 +705,15 @@ def main():
     write("favicon.svg", coin_svg("f").replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ').replace(' aria-hidden="true"', ""))
     csp = "default-src 'self'; script-src 'self' https://www.googletagmanager.com https://rocky.joinrsm.com; frame-src 'none'; img-src 'self' data: https: https://www.google-analytics.com https://*.google-analytics.com https://*.googletagmanager.com; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self' https://rocky.joinrsm.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; form-action 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'"
     write("_headers", f"/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n  Content-Security-Policy: {csp}\n\n/assets/*\n  Cache-Control: public, max-age=604800\n")
-    write("_redirects", "/gold-info /gold-info/ 301\n/about /about/ 301\n/contact /contact/ 301\n/thanks /thanks/ 301\n")
+    redirs = [("/about-us", "/about/"), ("/about.html", "/about/"), ("/contact-us", "/contact/"), ("/contact.html", "/contact/"),
+        ("/index.html", "/"), ("/home", "/"), ("/checkout", "/"), ("/cart", "/"), ("/shop", "/"), ("/store", "/"), ("/my-account", "/"), ("/services", "/"),
+        ("/gold-prices", "/gold-info/"), ("/gold-price", "/gold-info/"), ("/prices", "/gold-info/"), ("/blog", "/guides/"), ("/news", "/guides/"),
+        ("/privacy-policy", "/privacy/"), ("/feed", "/"), ("/sitemap_index.xml", "/sitemap.xml"), ("/wp-sitemap.xml", "/sitemap.xml"), ("/sitemap.html", "/sitemap.xml")]
+    lines = ["/gold-info /gold-info/ 301", "/about /about/ 301", "/contact /contact/ 301", "/thanks /thanks/ 301"]
+    for a, b in redirs:
+        lines.append(f"{a} {b} 301")
+        if not a.endswith((".html", ".xml")): lines.append(f"{a}/ {b} 301")
+    write("_redirects", "\n".join(lines) + "\n")
     make_images()
     print("built", len(PAGES) + 1, "pages")
 
