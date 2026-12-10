@@ -57,6 +57,7 @@ def business_node():
          "areaServed": [{"@type": "City", "name": c} for c in ["Chattanooga, TN", "Fort Oglethorpe, GA", "Ringgold, GA", "Rossville, GA", "Dalton, GA", "East Ridge, TN", "Cleveland, TN"]],
          "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "10:00", "closes": "17:00"}],
          "sameAs": [X_URL, FB_URL, IG_URL], "hasMap": MAPS,
+         "aggregateRating": {"@type": "AggregateRating", "ratingValue": GOOGLE_RATING, "reviewCount": GOOGLE_REVIEWS, "bestRating": "5", "worstRating": "1"},
          "knowsAbout": ["Gold buying", "Silver buying", "Platinum buying", "Diamond buying", "Rare coins", "Numismatics", "NGC and PCGS graded coins", "Confederate currency", "Scrap gold", "Bullion"],
          "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": s}} for s in ["Buy gold", "Buy silver", "Buy platinum", "Buy diamonds", "Sell rare coins", "Sell bullion"]],
          "employee": [{"@id": SITE + "/about/#wes"}, {"@id": SITE + "/about/#derrick"}]}
@@ -213,8 +214,9 @@ def soon_img(name, alt, w, h, cls=""):
 
 # ---------------------------------------------------------------- pages
 ROCKY_WIDGET = "7z2nxv6ct"
+GOOGLE_RATING, GOOGLE_REVIEWS = "4.4", "113"  # from Rocky widget (Google Places data) on 2026-12-10
 def reviews_section(cls=""):
-    return f'<section class="section {cls}"><div class="wrap"><div class="section-head"><h2>What our customers say</h2><p>Recent Google reviews of Empire Gold and Silver.</p></div><div data-rsm-reviews="{ROCKY_WIDGET}"></div><script async src="https://rocky.joinrsm.com/widget.js"></script></div></section>'
+    return f'<section class="section {cls}"><div class="wrap"><div class="section-head"><h2>What our customers say</h2><p>Rated {GOOGLE_RATING} out of 5 from {GOOGLE_REVIEWS} Google reviews. Recent reviews below.</p></div><div data-rsm-reviews="{ROCKY_WIDGET}"></div><script async src="https://rocky.joinrsm.com/widget.js"></script></div></section>'
 
 def page_home():
     tiles = [("/sell-gold/", "t-au", "79", "Au", "Sell Gold", "Jewelry, coins, bars and scrap gold, valued by weight and purity."),
