@@ -161,3 +161,7 @@ aside>*+*,.prose>.card,.prose>.callout,.prose>.answer,.prose>.table-wrap,.prose>
 .prose>.card+*,.prose>.callout+*,.prose>.answer+*,.prose>.table-wrap+*,.prose>.calc+*{margin-top:28px}
 .card+.card,.callout+.card,.card+.callout,.answer+.card,.callout+.callout{margin-top:28px}
 .grid>.card+.card{margin-top:0}
+
+.photo-strip{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.photo-strip img{width:100%;height:100%;aspect-ratio:3/4;object-fit:cover;border-radius:var(--r);display:block}
+@media(max-width:900px){.photo-strip{grid-template-columns:repeat(2,1fr)}.photo-strip img:last-child{grid-column:1/-1;aspect-ratio:16/9}}

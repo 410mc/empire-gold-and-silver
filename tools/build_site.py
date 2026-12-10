@@ -240,6 +240,8 @@ def page_home():
 </div></div></section>
 <section class="section cream"><div class="wrap"><div class="section-head"><h2>What we buy and sell</h2><p>From a broken gold chain to a graded Morgan dollar, bring it in and we will tell you what it is worth.</p></div>
 <div class="grid g3">{cards}</div></div></section>
+<section class="section"><div class="wrap"><div class="section-head"><h2>Inside the shop</h2><p>Silver dollars, coin rolls, large-size notes, Krugerrands and graded gold, all bought and sold at our Fort Oglethorpe store.</p></div>
+<div class="photo-strip">{"".join(f'<img src="/assets/photos/store-{i}.jpg" alt="{t}" width="600" height="{800 if i>2 else 450}" loading="lazy">' for i,t in [(1,"Stack of silver dollars and a graded coin"),(2,"Rolls of vintage quarters in a box"),(3,"Large-size United States gold certificates and notes"),(4,"Stacks of gold Krugerrand coins"),(5,"PCGS graded 1922 Grant gold dollar")])}</div></div></section>
 <section class="section"><div class="wrap"><div class="split"><div>
 <h2>Your trusted source for rare coins</h2>
 <p>Collectors come to Empire for a wide range of coins and currency, and our numismatists are on hand at the {CITY} retail location to help.</p>
