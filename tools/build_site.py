@@ -302,7 +302,7 @@ def page_about():
 
 def page_contact():
     crumbs = [("Home", "/"), ("Contact", "/contact/")]
-    head = '<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>\n'
+    head = ""
     opts = "".join(f'<option value="{attr(o)}">{esc(o)}</option>' for o in ["Selling gold", "Selling silver", "Selling platinum", "Selling diamonds", "Rare coins", "Buying bullion", "Currency", "Something else"])
     body = page_hero("Contact Empire Gold and Silver", f"Call {PHONE}, send a message, or stop by our {CITY}, GA location.", crumbs) + f'''
 <section class="section"><div class="wrap contact-grid"><div>
@@ -316,7 +316,6 @@ def page_contact():
 <div><label for="message">Message <span>(required)</span></label><textarea id="message" name="message" required maxlength="5000"></textarea></div>
 <div class="trap" aria-hidden="true"><label for="company">Leave this field empty</label><input type="text" id="company" name="company" tabindex="-1" autocomplete="off"></div>
 <label class="check"><input type="checkbox" name="text_consent" value="yes"> <span>It is OK to text me about my inquiry.</span></label>
-<div class="cf-turnstile" data-sitekey="REPLACE_WITH_TURNSTILE_SITE_KEY"></div>
 <noscript><p>Please enable JavaScript to send a message, or call <a href="tel:{TEL}">{PHONE}</a>.</p></noscript>
 <div><button class="btn" type="submit">Send message</button></div></form></div>
 <div><h2>Our location</h2><address><p><strong>{NAME}</strong><br>{STREET}<br>{CITY}, {STATE} {ZIP}</p>
@@ -615,7 +614,7 @@ def page_privacy():
 <section class="section"><div class="wrap"><div class="prose">
 <p><strong>Last updated {TODAY}.</strong></p>
 <h2>What we collect</h2><p>If you use the contact form, we receive the name, e-mail address, phone number and message you submit, and whether you agreed to be texted. We use this only to respond to you.</p>
-<h2>Spam protection</h2><p>The contact form uses Cloudflare Turnstile to block automated spam. Turnstile may process technical information about your browser. See Cloudflare&rsquo;s privacy policy for details.</p>
+<h2>Spam protection</h2><p>The contact form uses a hidden field and rate limiting to block automated spam. No third-party spam service is loaded on our pages.</p>
 <h2>Hosting and analytics</h2><p>This site is served by Cloudflare. Cloudflare and our hosting may log standard technical data such as IP address and pages requested. We use Google Analytics and Google Tag Manager to understand how visitors use the site, including which pages are viewed, when the phone number is tapped and when the contact form is sent. These tools use cookies and similar technologies and do not tell us who you are.</p>
 <h2>What we do not do</h2><p>We do not sell your personal information.</p>
 <h2>Contact</h2><p>Questions? Call <a href="tel:{TEL}">{PHONE}</a> or write to <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
@@ -704,7 +703,7 @@ def main():
 {lines}
 """)
     write("favicon.svg", coin_svg("f").replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ').replace(' aria-hidden="true"', ""))
-    csp = "default-src 'self'; script-src 'self' https://challenges.cloudflare.com https://www.googletagmanager.com https://rocky.joinrsm.com; frame-src https://challenges.cloudflare.com; img-src 'self' data: https: https://www.google-analytics.com https://*.google-analytics.com https://*.googletagmanager.com; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self' https://rocky.joinrsm.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; form-action 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'"
+    csp = "default-src 'self'; script-src 'self' https://www.googletagmanager.com https://rocky.joinrsm.com; frame-src 'none'; img-src 'self' data: https: https://www.google-analytics.com https://*.google-analytics.com https://*.googletagmanager.com; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self' https://rocky.joinrsm.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; form-action 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'"
     write("_headers", f"/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n  Content-Security-Policy: {csp}\n\n/assets/*\n  Cache-Control: public, max-age=604800\n")
     write("_redirects", "/gold-info /gold-info/ 301\n/about /about/ 301\n/contact /contact/ 301\n/thanks /thanks/ 301\n")
     make_images()

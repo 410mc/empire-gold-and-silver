@@ -1,8 +1,7 @@
 // Cloudflare Worker: serves the static site (via the ASSETS binding) and handles the contact form.
 // Only /api/* reaches this code (see "run_worker_first" in wrangler.jsonc); all other URLs come straight from /public.
 // Required configuration (see README.md):
-//   Secrets: RESEND_API_KEY, TURNSTILE_SECRET_KEY
-//   Vars:    CONTACT_TO (where messages go), CONTACT_FROM (verified sender, e.g. "Website <noreply@yourdomain.com>")
+//   Vars:    ROCKY_FORM_ID (the Rocky form that stores and emails each message)
 
 const MAX = { name: 120, email: 200, phone: 40, interest: 80, message: 5000 };
 const INTERESTS = ['Selling gold', 'Selling silver', 'Selling platinum', 'Selling diamonds', 'Rare coins', 'Buying bullion', 'Currency', 'Something else'];
@@ -23,10 +22,6 @@ async function handleContact(request, env) {
   const fail = (msg, status = 400) =>
     wantsJson ? json({ error: msg }, status) : new Response(msg, { status, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 
-  if (!env.RESEND_API_KEY || !env.TURNSTILE_SECRET_KEY || !env.CONTACT_TO || !env.CONTACT_FROM) {
-    return fail('The contact form is not configured yet. Please call (706) 866-4000.', 500);
-  }
-
   let data;
   try { data = await request.formData(); } catch { return fail('Invalid form submission.'); }
 
@@ -39,49 +34,26 @@ async function handleContact(request, env) {
   const phone = clean('phone');
   const interest = clean('interest');
   const message = clean('message');
-  const textOk = data.get('text_consent') ? 'Yes' : 'No';
 
   if (!name || !email || !phone || !message) return fail('Please fill in your name, email, phone, and message.');
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail('Please enter a valid email address.');
   for (const [k, v] of Object.entries({ name, email, phone, interest, message })) {
     if (v.length > MAX[k]) return fail('One of the fields is too long.');
   }
-  const topic = INTERESTS.includes(interest) ? interest : 'General question';
+  const topic = INTERESTS.includes(interest) ? interest : 'Something else';
 
-  const token = (data.get('cf-turnstile-response') || '').toString();
-  if (!token) return fail('Please complete the spam check and try again.');
-  const verify = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+  // Submissions are saved in Rocky (RSM's CRM) and emailed to the business from there.
+  const res = await fetch(`https://rocky.joinrsm.com/api/public/form/${env.ROCKY_FORM_ID}/submit`, {
     method: 'POST',
-    body: new URLSearchParams({
-      secret: env.TURNSTILE_SECRET_KEY,
-      response: token,
-      remoteip: request.headers.get('CF-Connecting-IP') || '',
-    }),
-  }).then((r) => r.json()).catch(() => ({ success: false }));
-  if (!verify.success) return fail('The spam check failed. Please try again.');
-
-  const html =
-    '<h2>New website inquiry</h2>' +
-    `<p><strong>Name:</strong> ${esc(name)}<br>` +
-    `<strong>Email:</strong> ${esc(email)}<br>` +
-    `<strong>Phone:</strong> ${esc(phone)}<br>` +
-    `<strong>OK to text:</strong> ${textOk}<br>` +
-    `<strong>Interested in:</strong> ${esc(topic)}</p>` +
-    `<p>${esc(message).replace(/\n/g, '<br>')}</p>`;
-
-  const send = await fetch('https://api.resend.com/emails', {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      from: env.CONTACT_FROM,
-      to: [env.CONTACT_TO],
-      reply_to: email,
-      subject: `Website inquiry: ${topic} (${name.replace(/[\r\n]+/g, ' ').slice(0, 60)})`,
-      html,
+      name, email, phone, interest: topic, message,
+      text_consent: data.get('text_consent') ? 'yes' : '',
+      _page: request.headers.get('Referer') || 'https://www.empiregoldandsilver.com/contact/',
     }),
-  });
+  }).catch(() => null);
 
-  if (!send.ok) return fail('We could not send your message. Please call (706) 866-4000.', 502);
+  if (!res || !res.ok) return fail('We could not send your message. Please call (706) 866-4000.', 502);
   return wantsJson ? json({ ok: true }) : redirectSent(request);
 }
 

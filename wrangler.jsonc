@@ -11,8 +11,7 @@
     "run_worker_first": ["/api/*"]
   },
   "vars": {
-    "CONTACT_TO": "empirenumiscorp@gmail.com",
-    "CONTACT_FROM": ""
+    "ROCKY_FORM_ID": "fbytn7gsy7"
   },
   "observability": { "enabled": true }
 }
