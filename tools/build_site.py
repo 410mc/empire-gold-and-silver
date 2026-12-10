@@ -211,6 +211,10 @@ def soon_img(name, alt, w, h, cls=""):
     return f'<img src="/assets/images/{name}" alt="{attr(alt)}" width="{w}" height="{h}" loading="lazy" decoding="async"{(" class=%s" % chr(34)+cls+chr(34)) if cls else ""}>'
 
 # ---------------------------------------------------------------- pages
+ROCKY_WIDGET = "7z2nxv6ct"
+def reviews_section(cls=""):
+    return f'<section class="section {cls}"><div class="wrap"><div class="section-head"><h2>What our customers say</h2><p>Recent Google reviews of Empire Gold and Silver.</p></div><div data-rsm-reviews="{ROCKY_WIDGET}"></div><script async src="https://rocky.joinrsm.com/widget.js"></script></div></section>'
+
 def page_home():
     tiles = [("/sell-gold/", "t-au", "79", "Au", "Sell Gold", "Jewelry, coins, bars and scrap gold, valued by weight and purity."),
              ("/sell-silver/", "t-ag", "47", "Ag", "Sell Silver", "Silver coins, bullion, sterling and more."),
@@ -256,6 +260,7 @@ def page_home():
 <ul class="badges"><li>RAPNet member</li><li>NGC</li><li>PCGS</li></ul><div class="btn-row"><a class="btn dark" href="/about/">About Empire</a></div></div>
 <div class="card"><h3>Visit Empire Gold and Silver</h3><address><p><strong>{STREET}<br>{CITY}, {STATE} {ZIP}</strong></p><p><a href="tel:{TEL}">{PHONE}</a><br><a href="mailto:{EMAIL}">{EMAIL}</a></p></address>
 <p><strong>Hours:</strong> Monday&ndash;Friday, 10 am&ndash;5 pm.</p><div class="btn-row"><a class="btn" href="{MAPS}" rel="noopener">Get directions</a></div></div></div></div></section>
+{reviews_section()}
 <section class="section cream"><div class="wrap"><div class="section-head"><h2>Frequently asked questions</h2></div>{faq_html(FAQ_HOME)}<p><a href="/faq/">See all questions &rarr;</a></p></div></section>
 {cta_band()}'''
     return layout("/", "Gold, Silver, Platinum & Diamond Buyers | Empire Gold and Silver",
@@ -282,7 +287,8 @@ def page_about():
 <p>Derrick has been in the business with his brother since 2008. His background is in history, business and philosophy.</p>
 <p>Born and raised in North Georgia, Derrick enjoys caving, debating and reading. He collects comic books, especially Gold Key Comics. He did not collect anything as a child.</p></div></div>
 </div></section>
-<section class="section cream"><div class="wrap"><div class="split"><div class="prose"><h2>What we do</h2>
+{reviews_section("cream")}
+<section class="section"><div class="wrap"><div class="split"><div class="prose"><h2>What we do</h2>
 <p>Empire buys and sells gold, silver, platinum, diamonds, rare coins and currency. Coin collectors can get help at our {CITY}, GA retail location, where numismatists are available, and our goal is simple: fair, competitive pricing backed by real experience.</p>
 <p>We invite you to compare prices and shop around. When you do, we think you will come back to Empire.</p>{rel("gold","silver","plat","dia","coins","cur")}</div>
 <div class="card"><h3>Industry affiliations</h3><ul class="badges"><li>RAPNet member</li><li>NGC</li><li>PCGS</li></ul>
@@ -329,6 +335,7 @@ def svc_page(path, crumb, h1, title, desc, lede, answer, main_html, faq, rel_key
 </div><aside><div class="card"><h3>Get a current quote</h3><p>Prices move with the market, so the best way to know what your items are worth today is to ask.</p>
 <p><a class="btn" href="tel:{TEL}">Call {PHONE}</a></p><address><p><strong>{STREET}</strong><br>{CITY}, {STATE} {ZIP}</p></address><p><a href="/contact/">Send a message</a> &middot; <a href="{MAPS}" rel="noopener">Directions</a></p></div>
 <div class="card"><h3>Related</h3>{rel(*rel_keys)}</div></aside></div></div></section>
+{reviews_section()}
 <section class="section cream"><div class="wrap"><div class="section-head"><h2>Questions about {esc(crumb.lower())}</h2></div>{faq_html([("", faq)])}</div></section>
 {cta_band()}'''
     return layout(path, title, desc, body, crumbs=crumbs, faqs=[("", faq)], nodes=[service_node(path, svc_name, desc)])
@@ -695,7 +702,7 @@ def main():
 {lines}
 """)
     write("favicon.svg", coin_svg("f").replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ').replace(' aria-hidden="true"', ""))
-    csp = "default-src 'self'; script-src 'self' https://challenges.cloudflare.com https://www.googletagmanager.com; frame-src https://challenges.cloudflare.com; img-src 'self' data: https://www.google-analytics.com https://*.google-analytics.com https://*.googletagmanager.com; style-src 'self'; font-src 'self'; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; form-action 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'"
+    csp = "default-src 'self'; script-src 'self' https://challenges.cloudflare.com https://www.googletagmanager.com https://rocky.joinrsm.com; frame-src https://challenges.cloudflare.com; img-src 'self' data: https: https://www.google-analytics.com https://*.google-analytics.com https://*.googletagmanager.com; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self' https://rocky.joinrsm.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; form-action 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'"
     write("_headers", f"/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n  Content-Security-Policy: {csp}\n\n/assets/*\n  Cache-Control: public, max-age=604800\n")
     write("_redirects", "/gold-info /gold-info/ 301\n/about /about/ 301\n/contact /contact/ 301\n/thanks /thanks/ 301\n")
     make_images()
